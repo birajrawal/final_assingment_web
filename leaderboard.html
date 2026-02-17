@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard - Sports Fantasy</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-futbol"></i>
+          <span>Sports Fantasy</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="players.html">Players</a>
+          <a href="my-team.html">My Team</a>
+          <a href="leaderboard.html" class="active">Leaderboard</a>
+          <a href="live-matches.html">Live Matches</a>
+          <a href="rules.html">Rules</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="news.html">News</a>
+          <a href="how-to-play.html">How to Play</a>
+          <a href="register.html">Register</a>
+        </div>
+        <div class="user-actions">
+          <div class="auth-buttons" id="authButtons">
+            <button class="login-btn" id="openLogin">Login</button>
+            <button class="signup-btn" id="openSignup">Sign Up</button>
+          </div>
+          <div class="user-profile" id="userProfile" style="display: none;">
+            <div class="user-avatar" id="userAvatar">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+            </div>
+            <div class="user-name" id="userName">User</div>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Top Players Leaderboard</h2>
+      <p>Current season points leaders across all users.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="leaderboard-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>Team</th>
+              <th>Role</th>
+              <th>Points</th>
+              <th>Form</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-breaker" style="height: 50px; background-color: var(--border-light);"></section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Global Rankings</h2>
+      <p>View top 100 players and climb the leaderboard with smart picks.</p>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

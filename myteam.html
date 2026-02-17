@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Team - Sports Fantasy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-futbol"></i>
+          <span>Sports Fantasy</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="player.html">Players</a>
+          <a href="myteam.html" class="active">My Team</a>
+          <a href="leaderboard.html">Leaderboard</a>
+          <a href="livematches.html">Live Matches</a>
+          <a href="rules.html">Rules</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="news.html">News</a>
+          <a href="how-to-play.html">How to Play</a>
+          <a href="register.html">Register</a>
+        </div>
+        <div class="user-actions">
+          <div class="auth-buttons" id="authButtons">
+            <button class="login-btn" id="openLogin">Login</button>
+            <button class="signup-btn" id="openSignup">Sign Up</button>
+          </div>
+          <div class="user-profile" id="userProfile" style="display: none;">
+            <div class="user-avatar" id="userAvatar">
+              <svg width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" fill="#0077be"/>
+                <text x="20" y="20" font-size="20" fill="white" text-anchor="middle" dominant-baseline="central" font-weight="bold">U</text>
+              </svg>
+            </div>
+            <div class="user-name" id="userName">User</div>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">My Fantasy Team</h2>
+        <p class="section-subtitle">Your selected players for today's matches</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="controls" style="margin-bottom: 2rem;">
+        <button class="filter-btn active" data-team="current">Current Team</button>
+        <button class="filter-btn" data-team="history">Team History</button>
+        <button class="filter-btn" data-team="predicted">Predicted XI</button>
+      </div>
+      <div class="players-grid" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <section class="section-breaker" style="height: 80px; background: linear-gradient(var(--bg-soft), var(--bg-light));"></section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Team Management</h2>
+        <p class="section-subtitle">Edit, captain selection, and power plays available after login</p>
+      </div>
+      <div style="text-align: center; padding: 2rem; background: var(--bg-soft); border-radius: 10px;">
+        <p style="color: var(--text-light); margin-bottom: 1rem;">Login to manage your team settings</p>
+        <button class="login-btn" id="openLoginTeam">Login Now</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Populate My Team Grid
+    function populateMyTeamGrid() {
+      const teamGrid = document.getElementById('teamGrid');
+      const myTeamPlayers = playersData.slice(0, 5); // Show first 5 players
+      
+      if (teamGrid) {
+        teamGrid.innerHTML = '';
+        myTeamPlayers.forEach((player, index) => {
+          const playerCard = document.createElement('div');
+          playerCard.className = 'player-card';
+          playerCard.setAttribute('data-role', player.role);
+          
+          const initials = player.name.split(' ').map(n => n[0]).join('');
+          const colors = ['#0077be', '#ff6b35', '#4caf50', '#ffc107', '#e91e63'];
+          const bgColor = colors[index % colors.length];
+          
+          playerCard.innerHTML = `
+            <svg width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100%" height="100%" fill="${bgColor}"/>
+              <text x="50%" y="45%" font-size="60" fill="white" text-anchor="middle" dominant-baseline="central" font-weight="bold">${initials}</text>
+              <text x="50%" y="75%" font-size="16" fill="rgba(255,255,255,0.9)" text-anchor="middle" font-weight="600">CAPTAIN</text>
+            </svg>
+            <div class="player-info">
+              <div class="player-name">${player.name}</div>
+              <div class="player-role">${player.role.toUpperCase()} • ${player.team}</div>
+              <div class="player-stats">
+                <div class="stat">
+                  <div class="stat-number">${player.points}</div>
+                  <div class="stat-name">Points</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-number">${Math.floor(Math.random() * 15)}</div>
+                  <div class="stat-name">Credits</div>
+                </div>
+              </div>
+            </div>
+          `;
+          
+          teamGrid.appendChild(playerCard);
+        });
+      }
+    }
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      populateMyTeamGrid();
+      
+      const openLoginTeam = document.getElementById('openLoginTeam');
+      if (openLoginTeam) {
+        openLoginTeam.addEventListener('click', () => {
+          const loginContainer = document.getElementById('loginContainer');
+          if (loginContainer) loginContainer.style.display = 'flex';
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Matches - Sports Fantasy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-futbol"></i>
+          <span>Sports Fantasy</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="player.html">Players</a>
+          <a href="myteam.html">My Team</a>
+          <a href="leaderboard.html">Leaderboard</a>
+          <a href="livematches.html" class="active">Live Matches</a>
+          <a href="rules.html">Rules</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="news.html">News</a>
+          <a href="how-to-play.html">How to Play</a>
+          <a href="register.html">Register</a>
+        </div>
+        <div class="user-actions">
+          <div class="auth-buttons" id="authButtons">
+            <button class="login-btn" id="openLogin">Login</button>
+            <button class="signup-btn" id="openSignup">Sign Up</button>
+          </div>
+          <div class="user-profile" id="userProfile" style="display: none;">
+            <div class="user-avatar" id="userAvatar">
+              <svg width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" fill="#0077be"/>
+                <text x="20" y="20" font-size="20" fill="white" text-anchor="middle" dominant-baseline="central" font-weight="bold">U</text>
+              </svg>
+            </div>
+            <div class="user-name" id="userName">User</div>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Live Matches</h2>
+        <p class="section-subtitle">Real-time updates from ongoing football and cricket matches</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="live-match football">
+    <div class="live-badge">LIVE</div>
+    <div class="container">
+      <div class="match-content">
+        <div class="teams-container">
+          <div class="team">
+            <div class="team-logo">
+              <svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#00A7FF"/>
+                <text x="50" y="50" font-size="40" fill="white" text-anchor="middle" dominant-baseline="central" font-weight="bold">AR</text>
+              </svg>
+            </div>
+            <div class="team-name">Argentina</div>
+            <div class="team-score" id="argentinaScore">0</div>
+          </div>
+          <div class="vs-indicator">VS</div>
+          <div class="team">
+            <div class="team-logo">
+              <svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#FFD700"/>
+                <text x="50" y="50" font-size="40" fill="#FF4500" text-anchor="middle" dominant-baseline="central" font-weight="bold">PT</text>
+              </svg>
+            </div>
+            <div class="team-name">Portugal</div>
+            <div class="team-score" id="portugalScore">0</div>
+          </div>
+        </div>
+        <div class="match-stats">
+          <div class="stat-box">
+            <div class="stat-label">Time</div>
+            <div class="stat-value" id="matchTime">0:00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Goals</div>
+            <div class="stat-value" id="totalGoals">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Yellow Cards</div>
+            <div class="stat-value" id="yellowCards">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Possession</div>
+            <div class="stat-value">50%</div>
+          </div>
+        </div>
+        <div class="match-timeline">
+          <div class="timeline-progress">
+            <div class="progress-bar" id="timeProgress"></div>
+          </div>
+          <div class="timeline-text" id="timelineText">First Half - 0:00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-breaker" style="height: 80px; background: linear-gradient(var(--bg-soft), var(--bg-light));"></section>
+
+  <section class="live-match cricket">
+    <div class="live-badge">LIVE</div>
+    <div class="container">
+      <div class="match-content">
+        <div class="teams-container">
+          <div class="team">
+            <div class="team-logo">
+              <svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#FF9933"/>
+                <text x="50" y="50" font-size="40" fill="white" text-anchor="middle" dominant-baseline="central" font-weight="bold">IN</text>
+              </svg>
+            </div>
+            <div class="team-name">India</div>
+            <div class="team-score" id="indiaScore">0/0</div>
+          </div>
+          <div class="vs-indicator">VS</div>
+          <div class="team">
+            <div class="team-logo">
+              <svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="100" height="100" fill="#DC143C"/>
+                <text x="50" y="50" font-size="40" fill="white" text-anchor="middle" dominant-baseline="central" font-weight="bold">NP</text>
+              </svg>
+            </div>
+            <div class="team-name">Nepal</div>
+            <div class="team-score" id="nepalScore">0/0</div>
+          </div>
+        </div>
+        <div class="match-stats">
+          <div class="stat-box">
+            <div class="stat-label">Overs</div>
+            <div class="stat-value" id="cricketOvers">0.0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Target</div>
+            <div class="stat-value" id="cricketTarget">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Run Rate</div>
+            <div class="stat-value" id="runRate">0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Required RR</div>
+            <div class="stat-value required-rr" id="requiredRR">0.00</div>
+          </div>
+        </div>
+        <div class="match-timeline">
+          <div class="timeline-progress">
+            <div class="progress-bar" id="cricketProgress"></div>
+          </div>
+          <div class="timeline-text" id="cricketTimeline">Innings 1 - 0.0 overs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-breaker" style="height: 80px; background: linear-gradient(to right, var(--primary), var(--secondary));"></section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Initialize live match updates
+    document.addEventListener('DOMContentLoaded', () => {
+      setInterval(updateLiveMatch, 10000);
+      setInterval(updateCricketMatch, 5000);
+    });
+  </script>
+</body>
+</html>
